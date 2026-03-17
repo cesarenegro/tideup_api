@@ -1,0 +1,12 @@
+{
+  "name": "tideup-api",
+  "version": "1.0.0",
+  "description": "Secure API proxy for TideUp iOS app",
+  "main": "api/tides.js",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "keywords": ["tide", "api", "proxy"],
+  "author": "TideUp",
+  "license": "MIT"
+}
