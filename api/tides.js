@@ -1,5 +1,5 @@
-// Vercel serverless function - API proxy for TideUp
-// Keeps API key secure on server, not in client app
+// Vercel serverless function - Tide extremes proxy
+// Proxies requests to Stormglass tide/extremes/point endpoint
 
 export default async function handler(req, res) {
   // Only allow GET requests
@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   }
 
   // Get query parameters from client
-  const { lat, lng, start, end, datum } = req.query;
+  const { lat, lng, start, end } = req.query;
 
   // Validate required parameters
   if (!lat || !lng || !start || !end) {
@@ -31,8 +31,7 @@ export default async function handler(req, res) {
       lat,
       lng,
       start,
-      end,
-      datum: datum || 'MSL'
+      end
     });
 
     const apiUrl = `https://api.stormglass.io/v2/tide/extremes/point?${params}`;
@@ -45,6 +44,8 @@ export default async function handler(req, res) {
     });
 
     if (!response.ok) {
+      const errorText = await response.text();
+      console.error(`Stormglass API error ${response.status}:`, errorText);
       throw new Error(`Stormglass API error: ${response.status}`);
     }
 
